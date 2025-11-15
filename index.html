@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Döner Deluxe Berlin – Konfigurator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --accent: #f97316;
+      --accent-soft: rgba(249,115,22,0.1);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1150px;
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,0.9));
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148,163,184,0.2);
+      padding: 18px 22px 28px;
+      backdrop-filter: blur(20px);
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #fed7aa, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 10px 24px rgba(249,115,22,0.6);
+    }
+
+    .title-group h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .nav a {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--muted);
+      text-decoration: none;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .nav a:hover {
+      border-color: var(--accent);
+      color: #fed7aa;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      body {
+        padding: 12px;
+      }
+      .app {
+        padding: 16px 14px 22px;
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.9), rgba(15,23,42,1));
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148,163,184,0.2);
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      opacity: 0.05;
+      background: radial-gradient(circle at top right, #f97316, transparent 65%);
+      pointer-events: none;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+
+    .menu-item {
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.22);
+    }
+
+    .menu-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .menu-item-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .menu-tag {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(249,115,22,0.1);
+      color: #fed7aa;
+      border: 1px solid rgba(249,115,22,0.5);
+      white-space: nowrap;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    select,
+    input[type="text"],
+    input[type="number"] {
+      background: rgba(15,23,42,0.95);
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.3);
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+    }
+
+    select:focus,
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(249,115,22,0.6);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.78rem;
+      background: rgba(15,23,42,0.9);
+      cursor: pointer;
+    }
+
+    .chip input {
+      accent-color: var(--accent);
+    }
+
+    .extras,
+    .delivery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tiny {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .summary {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(15,23,42,0.95);
+      border: 1px dashed rgba(148,163,184,0.45);
+      font-size: 0.85rem;
+    }
+
+    .summary h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .price-line {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .price-main {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fed7aa;
+    }
+
+    .btn-primary {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #111827;
+      box-shadow: 0 14px 30px rgba(248,113,22,0.5);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(248,113,22,0.7);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 12px 24px rgba(248,113,22,0.4);
+    }
+
+    .footer-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* Untere Sektion: Filialen & FAQ */
+
+    .locations-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .location-item {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148,163,184,0.25);
+      padding: 8px 9px;
+      background: rgba(15,23,42,0.96);
+      font-size: 0.8rem;
+    }
+
+    .location-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    details {
+      margin-top: 6px;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(148,163,184,0.3);
+      padding: 6px 9px;
+      font-size: 0.84rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: #e5e7eb;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "▸ ";
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    details[open] summary::before {
+      content: "▾ ";
+    }
+
+    details p {
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-top">
+        <div class="logo-wrap">
+          <div class="logo">🥙</div>
+          <div class="title-group">
+            <h1>Döner Deluxe Berlin <span class="menu-tag">Konfigurator</span></h1>
+            <div class="tagline">Baue dir deinen Traum-Döner – mit allen Extras, Bezirksaufschlag & Schärfe-Level.</div>
+          </div>
+        </div>
+        <div class="pill">Liefergebiet: Kreuzberg · Neukölln · Friedrichshain</div>
+      </div>
+      <nav class="nav">
+        <a href="#karte">Speisekarte</a>
+        <a href="#konfigurator">Konfigurator</a>
+        <a href="#filialen">Filialen</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <div class="grid-main">
+      <!-- Linke Seite: Menü + Infos -->
+      <div>
+        <section class="card" id="karte">
+          <h2>Unsere Klassiker</h2>
+          <p>Alles frisch vom Spieß, knuspriges Brot und Soßen nach Berliner Art. Hier die Basis-Varianten:</p>
+
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div class="menu-item-title">
+                <span>Döner im Fladenbrot</span>
+                <span class="menu-tag">5,00 €</span>
+              </div>
+              <div class="menu-item-desc">
+                Der OG-Klassiker. Knuspriges Brot, perfekt zum „mit alles“.
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-title">
+                <span>Dürüm Rolle</span>
+                <span class="menu-tag">6,00 €</span>
+              </div>
+              <div class="menu-item-desc">
+                Dünner Teig, eingerollt – U-Bahn-sicher und Einsatztauglich.
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-title">
+                <span>Veggie Deluxe</span>
+                <span class="menu-tag">5,50 €</span>
+              </div>
+              <div class="menu-item-desc">
+                Falafel, Halloumi oder Mix – ohne Fleisch, mit maximaler Ehre.
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-title">
+                <span>Lahmacun Spezial</span>
+                <span class="menu-tag">7,00 €</span>
+              </div>
+              <div class="menu-item-desc">
+                Dünner Teigboden, frisch belegt – die Rolle deines Vertrauens nach 23 Uhr.
+              </div>
+            </div>
+          </div>
+
+          <h3>Beliebte Combos</h3>
+          <p class="tiny">
+            💡 Tipp: Im Konfigurator kannst du Menge, Brotart, Schärfe, Extras, Bezirk und Lieferung einstellen.
+          </p>
+        </section>
+
+        <section class="card" id="filialen">
+          <h2>Filialen</h2>
+          <p>Wir tun so, als hätten wir Filialen – du tust so, als würdest du bestellen. Win-Win 😄</p>
+          <div class="locations-list">
+            <div class="location-item">
+              <strong>Kreuzberg 36</strong>
+              Oranienstraße 36<br>
+              Mo–So 11:00–02:00<br>
+              Spezial: „Nacht-Dürüm 36“
+            </div>
+            <div class="location-item">
+              <strong>Neukölln Sonnenallee</strong>
+              Sonnenallee 120<br>
+              Mo–So 11:30–01:00<br>
+              Spezial: „Falafel-Teller Neukölln“
+            </div>
+            <div class="location-item">
+              <strong>Friedrichshain RAW</strong>
+              Revaler Straße 99<br>
+              Fr–So 18:00–04:00<br>
+              Spezial: „After-Club Döner“
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="faq">
+          <h2>FAQ – Häufige (nicht ganz ernste) Fragen</h2>
+
+          <details>
+            <summary>Liefern Sie wirklich?</summary>
+            <p>Leider nein – diese Seite ist ein Demo-Konfigurator. Aber du kannst sie nutzen, um deinen realen Traum-Döner zu planen.</p>
+          </details>
+
+          <details>
+            <summary>Ist „mit alles“ wirklich mit alles?</summary>
+            <p>Im Berliner Standard: Salat, Tomate, Zwiebeln, Kraut, Gurke. Optional kannst du im Konfigurator deine eigene Combo wählen.</p>
+          </details>
+
+          <details>
+            <summary>Wie scharf ist „Höllenfeuer“?</summary>
+            <p>Schärfe-Level „Höllenfeuer“ ist theoretisch – wir lehnen jede Verantwortung für geschmolzene Geschmacksnerven ab.</p>
+          </details>
+
+          <details>
+            <summary>Kann ich das Design anpassen?</summary>
+            <p>Ja, der gesamte Code liegt lokal bei dir. Du kannst Texte, Preise und Styles anpassen, bis es dein perfekter Döner-Laden ist.</p>
+          </details>
+        </section>
+      </div>
+
+      <!-- Rechte Seite: Konfigurator -->
+      <section class="card" id="konfigurator">
+        <h2>Bestell deinen Döner</h2>
+        <p>Stell dir deinen perfekten Döner zusammen – wir berechnen live den Preis für dich.</p>
+
+        <form id="doenerForm">
+          <div class="field">
+            <label for="name">Dein Name (für den „Bon“)</label>
+            <input type="text" id="name" placeholder="z. B. Ali, Lea, Konstantin">
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex:2;">
+              <label for="bezirk">Bezirk</label>
+              <select id="bezirk">
+                <option value="kreuzberg" data-fee="0">Kreuzberg (0,00 € Bezirksaufschlag)</option>
+                <option value="neukoelln" data-fee="0.5">Neukölln (+0,50 €)</option>
+                <option value="friedrichshain" data-fee="0.8">Friedrichshain (+0,80 €)</option>
+              </select>
+            </div>
+            <div class="field" style="flex:1;">
+              <label for="menge">Menge (Anzahl Döner)</label>
+              <input type="number" id="menge" min="1" value="1">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="basis">Döner-Art</label>
+            <select id="basis">
+              <option value="brot" data-price="5">Döner im Fladenbrot – 5,00 €</option>
+              <option value="duerum" data-price="6">Dürüm Rolle – 6,00 €</option>
+              <option value="veggie" data-price="5.5">Veggie Deluxe – 5,50 €</option>
+              <option value="lahmacun" data-price="7">Lahmacun Döner – 7,00 €</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex: 1.1;">
+              <label for="brotart">Brotart / Style</label>
+              <select id="brotart">
+                <option value="classic" data-extra="0">Klassisches Fladenbrot (+0,00 €)</option>
+                <option value="vollkorn" data-extra="0.5">Vollkornbrot (+0,50 €)</option>
+                <option value="glutenfrei" data-extra="1">Glutenfreies Brot (+1,00 €)</option>
+                <option value="teller" data-extra="1.5">Dönerteller ohne Brot (+1,50 €)</option>
+              </select>
+            </div>
+            <div class="field" style="flex: 1;">
+              <label for="fleisch">Füllung</label>
+              <select id="fleisch">
+                <option value="kalb" data-extra="1.5">Kalbfleisch (+1,50 €)</option>
+                <option value="haehnchen" data-extra="1.2">Hähnchen (+1,20 €)</option>
+                <option value="falafel" data-extra="1">Falafel (+1,00 €)</option>
+                <option value="halloumi" data-extra="1.3">Halloumi (+1,30 €)</option>
+                <option value="mix" data-extra="1.8">Mix Teller-Style (+1,80 €)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Sauce</label>
+            <div class="chips-row">
+              <label class="chip">
+                <input type="radio" name="sauce" value="Knoblauch" checked>
+                Knoblauch
+              </label>
+              <label class="chip">
+                <input type="radio" name="sauce" value="Scharf">
+                Scharf
+              </label>
+              <label class="chip">
+                <input type="radio" name="sauce" value="Kräuter">
+                Kräuter
+              </label>
+              <label class="chip">
+                <input type="radio" name="sauce" value="Mix">
+                Mix
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Schärfe-Level</label>
+            <div class="chips-row">
+              <label class="chip">
+                <input type="radio" name="schaerfe" value="mild" checked>
+                Mild
+              </label>
+              <label class="chip">
+                <input type="radio" name="schaerfe" value="normal">
+                Normal
+              </label>
+              <label class="chip">
+                <input type="radio" name="schaerfe" value="scharf">
+                Scharf
+              </label>
+              <label class="chip">
+                <input type="radio" name="schaerfe" value="hoellenfeuer">
+                Höllenfeuer 🔥
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Gemüse-Style</label>
+            <div class="chips-row">
+              <label class="chip">
+                <input type="radio" name="gemuesepreset" value="mit-alles" checked>
+                Mit alles (Standard)
+              </label>
+              <label class="chip">
+                <input type="radio" name="gemuesepreset" value="ohne-zwiebeln">
+                Ohne Zwiebeln
+              </label>
+              <label class="chip">
+                <input type="radio" name="gemuesepreset" value="salat-tomate">
+                Nur Salat &amp; Tomate
+              </label>
+              <label class="chip">
+                <input type="radio" name="gemuesepreset" value="custom">
+                Eigenes Gemüse
+              </label>
+            </div>
+            <p class="tiny">Bei „Eigenes Gemüse“ kannst du unten dein Wunschgemüse eintragen (nur optisch, kein Aufpreis).</p>
+          </div>
+
+          <div class="field">
+            <label for="customGemuese">Eigenes Gemüse (optional, Komma-getrennt)</label>
+            <input type="text" id="customGemuese" placeholder="z. B. Salat, Tomate, Rotkraut, Gurke">
+          </div>
+
+          <div class="field">
+            <label>Extras</label>
+            <div class="extras">
+              <label class="chip">
+                <input type="checkbox" class="extra" value="Extra Fleisch" data-price="2">
+                Extra Fleisch (+2,00 €)
+              </label>
+              <label class="chip">
+                <input type="checkbox" class="extra" value="Käse" data-price="0.7">
+                Käse (+0,70 €)
+              </label>
+              <label class="chip">
+                <input type="checkbox" class="extra" value="Jalapeños" data-price="0.5">
+                Jalapeños (+0,50 €)
+              </label>
+              <label class="chip">
+                <input type="checkbox" class="extra" value="Feta" data-price="0.8">
+                Feta (+0,80 €)
+              </label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex: 1;">
+              <label for="getraenk">Getränk</label>
+              <select id="getraenk">
+                <option value="kein" data-price="0">Kein Getränk (+0,00 €)</option>
+                <option value="cola" data-price="2">Cola 0,33l (+2,00 €)</option>
+                <option value="ayran" data-price="1.5">Ayran (+1,50 €)</option>
+                <option value="wasser" data-price="1.2">Wasser 0,5l (+1,20 €)</option>
+                <option value="clubmate" data-price="2.5">Club-Mate (+2,50 €)</option>
+              </select>
+            </div>
+            <div class="field" style="flex: 1;">
+              <label for="trinkgeld">Trinkgeld</label>
+              <select id="trinkgeld">
+                <option value="0">0,00 €</option>
+                <option value="0.5">0,50 €</option>
+                <option value="1">1,00 €</option>
+                <option value="2">2,00 €</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Lieferart</label>
+            <div class="delivery">
+              <label class="chip">
+                <input type="radio" name="lieferung" value="Selbstabholung" data-fee="0" checked>
+                Selbstabholung (0,00 €)
+              </label>
+              <label class="chip">
+                <input type="radio" name="lieferung" value="Fahrradkurier" data-fee="2">
+                Fahrradkurier (+2,00 €)
+              </label>
+              <label class="chip">
+                <input type="radio" name="lieferung" value="Auto" data-fee="3">
+                Auto (+3,00 €)
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Bezahlart</label>
+            <div class="chips-row">
+              <label class="chip">
+                <input type="radio" name="payment" value="Bar" checked>
+                Bar
+              </label>
+              <label class="chip">
+                <input type="radio" name="payment" value="Karte">
+                Karte
+              </label>
+              <label class="chip">
+                <input type="radio" name="payment" value="NFC">
+                Handy / NFC
+              </label>
+            </div>
+          </div>
+
+          <div class="summary" id="summary">
+            <h3>Bestellübersicht</h3>
+            <div id="summaryText">
+              Wähle deine Optionen oben – hier siehst du deine Zusammenstellung.
+            </div>
+            <div class="price-line">
+              <span>Zwischensumme (ohne Gebühren & Trinkgeld)</span>
+              <span id="subtotal">0,00 €</span>
+            </div>
+            <div class="price-line">
+              <span>Liefer- & Bezirksaufschlag</span>
+              <span id="fees">0,00 €</span>
+            </div>
+            <div class="price-line">
+              <span>Trinkgeld</span>
+              <span id="tipDisplay">0,00 €</span>
+            </div>
+            <div class="price-line">
+              <span class="price-main" id="total">0,00 €</span>
+              <span class="tiny" id="perItem">0,00 € pro Döner</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="orderBtn">
+            Virtuell bestellen 🥙
+          </button>
+
+          <div class="footer-note" id="orderResult"></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function formatPrice(value) {
+      return value.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function updateSummary() {
+      const basisSelect = document.getElementById('basis');
+      const brotSelect = document.getElementById('brotart');
+      const fleischSelect = document.getElementById('fleisch');
+      const bezirkSelect = document.getElementById('bezirk');
+      const getraenkSelect = document.getElementById('getraenk');
+      const mengeInput = document.getElementById('menge');
+      const trinkgeldSelect = document.getElementById('trinkgeld');
+
+      let menge = parseInt(mengeInput.value, 10);
+      if (isNaN(menge) || menge < 1) menge = 1;
+
+      const basisPrice = parseFloat(basisSelect.selectedOptions[0].dataset.price || "0");
+      const brotExtra = parseFloat(brotSelect.selectedOptions[0].dataset.extra || "0");
+      const fleischExtra = parseFloat(fleischSelect.selectedOptions[0].dataset.extra || "0");
+      const bezirkFee = parseFloat(bezirkSelect.selectedOptions[0].dataset.fee || "0");
+      const drinkPrice = parseFloat(getraenkSelect.selectedOptions[0].dataset.price || "0");
+      const tip = parseFloat(trinkgeldSelect.value || "0");
+
+      // Extras
+      const extras = Array.from(document.querySelectorAll('.extra:checked'));
+      let extrasTotalPerDoener = 0;
+      const extrasNames = [];
+      extras.forEach(el => {
+        const p = parseFloat(el.dataset.price || "0");
+        extrasTotalPerDoener += p;
+        extrasNames.push(el.value);
+      });
+
+      // Lieferung
+      const delivery = document.querySelector('input[name="lieferung"]:checked');
+      const deliveryFee = delivery ? parseFloat(delivery.dataset.fee || "0") : 0;
+
+      // Sauce, Schärfe, Gemüse
+      const sauce = document.querySelector('input[name="sauce"]:checked')?.value || 'Knoblauch';
+      const schaerfe = document.querySelector('input[name="schaerfe"]:checked')?.value || 'normal';
+      const gemuesepreset = document.querySelector('input[name="gemuesepreset"]:checked')?.value || 'mit-alles';
+      const customGemueseText = document.getElementById('customGemuese').value.trim();
+
+      let gemuesetext = '';
+      if (gemuesepreset === 'mit-alles') {
+        gemuesetext = 'Mit alles (Salat, Tomate, Zwiebeln, Kraut, Gurke)';
+      } else if (gemuesepreset === 'ohne-zwiebeln') {
+        gemuesetext = 'Alles außer Zwiebeln';
+      } else if (gemuesepreset === 'salat-tomate') {
+        gemuesetext = 'Nur Salat & Tomate';
+      } else {
+        gemuesetext = customGemueseText
+          ? 'Eigenes Gemüse: ' + customGemueseText
+          : 'Eigenes Gemüse (nicht angegeben)';
+      }
+
+      // Zwischensumme (pro Döner * Menge + Getränke pro Döner * Menge)
+      const pricePerDoener = basisPrice + brotExtra + fleischExtra + extrasTotalPerDoener + drinkPrice;
+      const subtotal = pricePerDoener * menge;
+
+      const fees = bezirkFee + deliveryFee;
+      const total = subtotal + fees + tip;
+
+      document.getElementById('subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('fees').textContent = formatPrice(fees);
+      document.getElementById('tipDisplay').textContent = formatPrice(tip);
+      document.getElementById('total').textContent = formatPrice(total);
+      document.getElementById('perItem').textContent = formatPrice(total / menge) + ' pro Döner';
+
+      const basisLabel = basisSelect.selectedOptions[0].text.split('–')[0].trim();
+      const brotLabel = brotSelect.selectedOptions[0].text.split('(+')[0].trim();
+      const fleischLabel = fleischSelect.selectedOptions[0].text.split('(+')[0].trim();
+      const bezirkLabel = bezirkSelect.selectedOptions[0].text.split('(')[0].trim();
+      const drinkLabel = getraenkSelect.selectedOptions[0].text.split('(+')[0].trim();
+
+      const payment = document.querySelector('input[name="payment"]:checked')?.value || 'Bar';
+
+      let summary = `<strong>${menge}× ${basisLabel}</strong> (${brotLabel}) mit <strong>${fleischLabel}</strong><br>`;
+      summary += `Sauce: <strong>${sauce}</strong> | Schärfe: <strong>${schaerfe}</strong><br>`;
+      summary += `${gemuesetext}<br>`;
+      if (extrasNames.length > 0) {
+        summary += `Extras: ${extrasNames.join(', ')}<br>`;
+      } else {
+        summary += `Extras: keine<br>`;
+      }
+      summary += `Getränk: ${drinkLabel}<br>`;
+      summary += `Bezirk: ${bezirkLabel} | Lieferung: ${delivery ? delivery.value : 'Selbstabholung'}<br>`;
+      summary += `Zahlung: ${payment}`;
+
+      document.getElementById('summaryText').innerHTML = summary;
+    }
+
+    function setup() {
+      const form = document.getElementById('doenerForm');
+      form.addEventListener('change', updateSummary);
+      form.addEventListener('input', updateSummary);
+
+      const orderBtn = document.getElementById('orderBtn');
+      orderBtn.addEventListener('click', () => {
+        const totalText = document.getElementById('total').textContent;
+        const mengeInput = document.getElementById('menge');
+        let menge = parseInt(mengeInput.value, 10);
+        if (isNaN(menge) || menge < 1) menge = 1;
+        const name = (document.getElementById('name').value || 'Unbekannt').trim();
+        const result = document.getElementById('orderResult');
+
+        result.textContent =
+          `Virtuelle Bestellung gespeichert: ${menge} Döner für ${name}, Gesamt: ${totalText}. ` +
+          `Jetzt fehlt nur noch der echte Laden. 😄`;
+      });
+
+      updateSummary();
+    }
+
+    document.addEventListener('DOMContentLoaded', setup);
+  </script>
+</body>
+</html>
